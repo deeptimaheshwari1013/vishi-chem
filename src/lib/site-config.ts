@@ -15,7 +15,7 @@ export interface ExamOverviewMeta {
 }
 
 export const SITE_CONFIG = {
-  name: "Vishwatan Chemistry",
+  name: "Vishwanath Chemistry",
   monogram: "VC",
   tagline: "Think first. Struggle productively. Master the concept.",
   description:
