@@ -1,0 +1,143 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-subtle: var(--ink-subtle);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
+
+  --color-hint: var(--hint);
+  --color-hint-soft: var(--hint-soft);
+
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), ui-serif, Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  /* Warm archival paper palette — calm, distraction-free study surface */
+  --canvas: #faf8f4;
+  --surface: #ffffff;
+  --surface-subtle: #f3efe7;
+  --border: #e6e0d4;
+  --border-strong: #d3cbbd;
+
+  --ink: #1a1a18;
+  --ink-muted: #52504a;
+  --ink-subtle: #78746c;
+
+  /* Deep academic teal */
+  --accent: #1c4e4a;
+  --accent-hover: #153c39;
+  --accent-soft: #e6f0ee;
+  --accent-ink: #faf8f4;
+
+  /* Warm amber-terracotta for Stage 2 hints & gentle nudges */
+  --hint: #a65424;
+  --hint-soft: #f9ece3;
+
+  --success: #256852;
+  --success-soft: #e7f3ee;
+
+  --danger: #a83c32;
+  --danger-soft: #faeae8;
+}
+
+.dark {
+  --canvas: #0f1314;
+  --surface: #161b1d;
+  --surface-subtle: #1d2427;
+  --border: #263034;
+  --border-strong: #37454a;
+
+  --ink: #f1ede5;
+  --ink-muted: #b0aaa0;
+  --ink-subtle: #86827a;
+
+  --accent: #52aba5;
+  --accent-hover: #67bdb7;
+  --accent-soft: #173030;
+  --accent-ink: #0d1616;
+
+  --hint: #e5935f;
+  --hint-soft: #2e2018;
+
+  --success: #53b892;
+  --success-soft: #162c25;
+
+  --danger: #e2776b;
+  --danger-soft: #311d1c;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--canvas);
+  color: var(--ink);
+}
+
+body {
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Balanced KaTeX sizing inside reading prose */
+.katex {
+  font-size: 1.04em;
+}
+
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.45rem;
+}
+
+/* Respect reduced motion preferences globally */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Subtle custom scrollbars for solution panels & AI tutor drawer */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--accent);
+}

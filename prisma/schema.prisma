@@ -1,0 +1,543 @@
+// Prisma Schema — Vichara Competitive Exam Learning Platform
+// Target DB: PostgreSQL
+// Designed for:
+//   - Strict PYQ authenticity & attribution tracking
+//   - Draft / Review / Verified / Published content lifecycle
+//   - Extensible exam / subject / chapter / topic taxonomy (multi-concept support)
+//   - All 6 question types + flexible scoring configs
+//   - Progressive multi-level hints & declarative animated solution steps
+//   - Student attempts, spaced-revision bookmarks, and fast dashboard summaries
+//   - Stage-aware, rate-limited AI Personal Tutor threads
+//   - Admin audit logging & editable creator profile (no hardcoded personal info)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================================================
+// Enums
+// ============================================================================
+
+enum UserRole {
+  STUDENT
+  REVIEWER
+  ADMIN
+}
+
+enum ExamCategory {
+  ENGINEERING
+  MEDICAL
+  OLYMPIAD
+}
+
+enum QuestionType {
+  MCQ_SINGLE
+  MCQ_MULTI
+  NUMERICAL
+  ASSERTION_REASON
+  MATCH_FOLLOWING
+  SUBJECTIVE
+}
+
+enum DifficultyLevel {
+  EASY
+  MEDIUM
+  HARD
+  OLYMPIAD
+}
+
+enum HintKind {
+  CONCEPT
+  PRINCIPLE
+  APPROACH
+  COMMON_PITFALL
+}
+
+enum SolutionSourceKind {
+  VERIFIED_AUTHOR
+  AI_ASSISTED_VERIFIED
+}
+
+enum LicenseStatus {
+  AUTHORIZED
+  PUBLIC_EXAM_PAPER
+  ORIGINAL
+  PENDING_CHECK
+}
+
+enum QuestionStatus {
+  DRAFT
+  IN_REVIEW
+  VERIFIED
+  PUBLISHED
+  ARCHIVED
+}
+
+enum AssetUsageStage {
+  QUESTION
+  HINT
+  SOLUTION
+  SITE_PROFILE
+}
+
+enum ImportFormat {
+  CSV
+  JSON
+}
+
+enum ImportStatus {
+  VALIDATED
+  COMMITTED
+  FAILED
+}
+
+enum UserQuestionProgress {
+  NOT_STARTED
+  ATTEMPTED_INCORRECT
+  SOLVED
+  SOLVED_WITH_HINT
+  VIEWED_SOLUTION
+  NEEDS_REVISION
+}
+
+enum AiMessageRole {
+  USER
+  ASSISTANT
+}
+
+// ============================================================================
+// Identity, Access & Auditability
+// ============================================================================
+
+model User {
+  id             String    @id @default(cuid())
+  email          String    @unique
+  passwordHash   String    @map("password_hash")
+  name           String
+  role           UserRole  @default(STUDENT)
+  targetExams    String[]  @default([]) @map("target_exams")
+  preferredLevel String?   @map("preferred_level")
+  createdAt      DateTime  @default(now()) @map("created_at")
+  updatedAt      DateTime  @updatedAt @map("updated_at")
+  deletedAt      DateTime? @map("deleted_at")
+
+  sessions           Session[]
+  attempts           Attempt[]
+  bookmarks          Bookmark[]
+  questionStates     UserQuestionState[]
+  aiThreads          AiThread[]
+  aiUsageDaily       AiUsageDaily[]
+  auditLogs          AuditLog[]          @relation("AuditActor")
+  createdQuestions   Question[]          @relation("QuestionCreator")
+  verifiedQuestions  Question[]          @relation("QuestionVerifier")
+  importBatches      ImportBatch[]
+
+  @@index([role])
+  @@map("users")
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  userId    String   @map("user_id")
+  tokenHash String   @unique @map("token_hash")
+  expiresAt DateTime @map("expires_at")
+  ipHash    String?  @map("ip_hash")
+  userAgent String?  @map("user_agent")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("sessions")
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String?  @map("actor_id")
+  action     String
+  entityType String   @map("entity_type")
+  entityId   String   @map("entity_id")
+  diffJson   Json?    @map("diff_json")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  actor User? @relation("AuditActor", fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([entityType, entityId])
+  @@index([actorId])
+  @@index([createdAt])
+  @@map("audit_logs")
+}
+
+// ============================================================================
+// Extensible Exam & Syllabus Taxonomy
+// ============================================================================
+
+model Exam {
+  id                 String       @id @default(cuid())
+  slug               String       @unique
+  name               String
+  shortName          String       @map("short_name")
+  category           ExamCategory
+  description        String?
+  defaultScoringJson Json?        @map("default_scoring_json")
+  sortOrder          Int          @default(0) @map("sort_order")
+  isActive           Boolean      @default(true) @map("is_active")
+  createdAt          DateTime     @default(now()) @map("created_at")
+  updatedAt          DateTime     @updatedAt @map("updated_at")
+
+  examSubjects ExamSubject[]
+  questions    Question[]
+
+  @@index([category, isActive])
+  @@map("exams")
+}
+
+model Subject {
+  id        String   @id @default(cuid())
+  slug      String   @unique
+  name      String
+  sortOrder Int      @default(0) @map("sort_order")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  examSubjects ExamSubject[]
+  chapters     Chapter[]
+  questions    Question[]
+
+  @@map("subjects")
+}
+
+model ExamSubject {
+  examId          String @map("exam_id")
+  subjectId       String @map("subject_id")
+  syllabusVersion String @default("2026") @map("syllabus_version")
+  sortOrder       Int    @default(0) @map("sort_order")
+
+  exam    Exam    @relation(fields: [examId], references: [id], onDelete: Cascade)
+  subject Subject @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+
+  @@id([examId, subjectId])
+  @@map("exam_subjects")
+}
+
+model Chapter {
+  id        String   @id @default(cuid())
+  subjectId String   @map("subject_id")
+  slug      String
+  name      String
+  sortOrder Int      @default(0) @map("sort_order")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  subject   Subject    @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  topics    Topic[]
+  questions Question[] @relation("PrimaryChapter")
+
+  @@unique([subjectId, slug])
+  @@index([subjectId, sortOrder])
+  @@map("chapters")
+}
+
+model Topic {
+  id        String   @id @default(cuid())
+  chapterId String   @map("chapter_id")
+  slug      String
+  name      String
+  sortOrder Int      @default(0) @map("sort_order")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  chapter        Chapter         @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+  questionTopics QuestionTopic[]
+
+  @@unique([chapterId, slug])
+  @@index([chapterId, sortOrder])
+  @@map("topics")
+}
+
+// ============================================================================
+// Question Bank, Authenticity & Three-Stage Learning Content
+// ============================================================================
+
+model Question {
+  id               String          @id @default(cuid())
+  publicCode       String          @unique @map("public_code")
+  examId           String          @map("exam_id")
+  subjectId        String          @map("subject_id")
+  primaryChapterId String          @map("primary_chapter_id")
+
+  examYear          Int?            @map("exam_year")
+  paperLabel        String?         @map("paper_label")
+  originalQNumber   String?         @map("original_q_number")
+  questionType      QuestionType    @map("question_type")
+  difficulty        DifficultyLevel
+
+  title             String?
+  promptMarkdown    String          @map("prompt_markdown")
+  optionsJson       Json?           @map("options_json")
+  answerKeyJson     Json            @map("answer_key_json")
+  scoringConfigJson Json            @map("scoring_config_json")
+
+  // Optional YouTube integration (only shown when explicitly added)
+  youtubeVideoId  String? @map("youtube_video_id")
+  youtubeStartSec Int?    @map("youtube_start_sec")
+  videoTitle      String? @map("video_title")
+
+  // Strict provenance & copyright tracking
+  isAuthenticPyq  Boolean       @default(false) @map("is_authentic_pyq")
+  sourceName      String?       @map("source_name")
+  sourceReference String?       @map("source_reference")
+  licenseStatus   LicenseStatus @default(PENDING_CHECK) @map("license_status")
+  attributionNote String?       @map("attribution_note")
+
+  // Content verification & publishing workflow
+  status      QuestionStatus @default(DRAFT)
+  createdById String?        @map("created_by_id")
+  verifiedById String?       @map("verified_by_id")
+  verifiedAt  DateTime?      @map("verified_at")
+  publishedAt DateTime?      @map("published_at")
+  createdAt   DateTime       @default(now()) @map("created_at")
+  updatedAt   DateTime       @updatedAt @map("updated_at")
+
+  exam           Exam      @relation(fields: [examId], references: [id], onDelete: Restrict)
+  subject        Subject   @relation(fields: [subjectId], references: [id], onDelete: Restrict)
+  primaryChapter Chapter   @relation("PrimaryChapter", fields: [primaryChapterId], references: [id], onDelete: Restrict)
+  createdBy      User?     @relation("QuestionCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  verifiedBy     User?     @relation("QuestionVerifier", fields: [verifiedById], references: [id], onDelete: SetNull)
+
+  topics         QuestionTopic[]
+  hints          QuestionHint[]
+  solutionSteps  SolutionStep[]
+  assets         QuestionAsset[]
+  attempts       Attempt[]
+  bookmarks      Bookmark[]
+  userStates     UserQuestionState[]
+  aiThreads      AiThread[]
+
+  @@index([status, examId, subjectId])
+  @@index([primaryChapterId])
+  @@index([examYear])
+  @@index([difficulty])
+  @@index([questionType])
+  @@index([isAuthenticPyq, status])
+  @@map("questions")
+}
+
+model QuestionTopic {
+  questionId String  @map("question_id")
+  topicId    String  @map("topic_id")
+  isPrimary  Boolean @default(false) @map("is_primary")
+
+  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  topic    Topic    @relation(fields: [topicId], references: [id], onDelete: Cascade)
+
+  @@id([questionId, topicId])
+  @@index([topicId])
+  @@map("question_topics")
+}
+
+model QuestionHint {
+  id              String   @id @default(cuid())
+  questionId      String   @map("question_id")
+  level           Int
+  title           String
+  contentMarkdown String   @map("content_markdown")
+  hintKind        HintKind @default(CONCEPT) @map("hint_kind")
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([questionId, level])
+  @@map("question_hints")
+}
+
+model SolutionStep {
+  id                  String             @id @default(cuid())
+  questionId          String             @map("question_id")
+  stepOrder           Int                @map("step_order")
+  title               String
+  narrationMarkdown   String             @map("narration_markdown")
+  equationLatex       String?            @map("equation_latex")
+  highlightTokensJson Json?              @map("highlight_tokens_json")
+  visualPayloadJson   Json?              @map("visual_payload_json")
+  transitionNote      String?            @map("transition_note")
+  isFinalAnswer       Boolean            @default(false) @map("is_final_answer")
+  durationMs          Int                @default(2600) @map("duration_ms")
+  sourceKind          SolutionSourceKind @default(VERIFIED_AUTHOR) @map("source_kind")
+  createdAt           DateTime           @default(now()) @map("created_at")
+  updatedAt           DateTime           @updatedAt @map("updated_at")
+
+  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([questionId, stepOrder])
+  @@map("solution_steps")
+}
+
+model QuestionAsset {
+  id         String          @id @default(cuid())
+  questionId String?         @map("question_id")
+  storageKey String          @unique @map("storage_key")
+  mimeType   String          @map("mime_type")
+  altText    String          @map("alt_text")
+  caption    String?
+  width      Int?
+  height     Int?
+  sizeBytes  Int             @map("size_bytes")
+  usageStage AssetUsageStage @default(QUESTION) @map("usage_stage")
+  createdAt  DateTime        @default(now()) @map("created_at")
+
+  question Question? @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@index([questionId])
+  @@map("question_assets")
+}
+
+model ImportBatch {
+  id              String       @id @default(cuid())
+  uploadedById    String?      @map("uploaded_by_id")
+  filename        String
+  format          ImportFormat
+  status          ImportStatus @default(VALIDATED)
+  totalRows       Int          @map("total_rows")
+  validRows       Int          @map("valid_rows")
+  errorReportJson Json?        @map("error_report_json")
+  createdAt       DateTime     @default(now()) @map("created_at")
+
+  uploadedBy User? @relation(fields: [uploadedById], references: [id], onDelete: SetNull)
+
+  @@index([uploadedById])
+  @@map("import_batches")
+}
+
+// ============================================================================
+// Student Attempts, Bookmarks & Analytics
+// ============================================================================
+
+model Attempt {
+  id                 String   @id @default(cuid())
+  userId             String   @map("user_id")
+  questionId         String   @map("question_id")
+  responseJson       Json     @map("response_json")
+  isCorrect          Boolean? @map("is_correct")
+  scoreAwarded       Float?   @map("score_awarded")
+  maxHintLevelUsed   Int      @default(0) @map("max_hint_level_used")
+  solutionRevealed   Boolean  @default(false) @map("solution_revealed")
+  videoWatched       Boolean  @default(false) @map("video_watched")
+  timeSpentSec       Int      @default(0) @map("time_spent_sec")
+  selfAssessmentJson Json?    @map("self_assessment_json")
+  createdAt          DateTime @default(now()) @map("created_at")
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@index([userId, questionId])
+  @@map("attempts")
+}
+
+model Bookmark {
+  userId       String    @map("user_id")
+  questionId   String    @map("question_id")
+  listTag      String    @default("revision") @map("list_tag")
+  note         String?
+  nextReviewAt DateTime? @map("next_review_at")
+  createdAt    DateTime  @default(now()) @map("created_at")
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@id([userId, questionId])
+  @@index([userId, nextReviewAt])
+  @@map("bookmarks")
+}
+
+model UserQuestionState {
+  userId          String               @map("user_id")
+  questionId      String               @map("question_id")
+  progress        UserQuestionProgress @default(NOT_STARTED)
+  bestScore       Float?               @map("best_score")
+  totalTimeSec    Int                  @default(0) @map("total_time_sec")
+  attemptCount    Int                  @default(0) @map("attempt_count")
+  lastAttemptedAt DateTime?            @map("last_attempted_at")
+  updatedAt       DateTime             @updatedAt @map("updated_at")
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@id([userId, questionId])
+  @@index([userId, progress])
+  @@map("user_question_state")
+}
+
+// ============================================================================
+// Contextual AI Personal Tutor
+// ============================================================================
+
+model AiThread {
+  id                String   @id @default(cuid())
+  userId            String   @map("user_id")
+  questionId        String   @map("question_id")
+  title             String?
+  examLevelSnapshot String   @map("exam_level_snapshot")
+  createdAt         DateTime @default(now()) @map("created_at")
+  updatedAt         DateTime @updatedAt @map("updated_at")
+
+  user     User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  question Question    @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  messages AiMessage[]
+
+  @@index([userId, questionId])
+  @@map("ai_threads")
+}
+
+model AiMessage {
+  id              String        @id @default(cuid())
+  threadId        String        @map("thread_id")
+  role            AiMessageRole
+  contentMarkdown String        @map("content_markdown")
+  stageContext    Int           @default(1) @map("stage_context")
+  confidenceFlag  String?       @map("confidence_flag")
+  tokensIn        Int           @default(0) @map("tokens_in")
+  tokensOut       Int           @default(0) @map("tokens_out")
+  modelId         String?       @map("model_id")
+  createdAt       DateTime      @default(now()) @map("created_at")
+
+  thread AiThread @relation(fields: [threadId], references: [id], onDelete: Cascade)
+
+  @@index([threadId, createdAt])
+  @@map("ai_messages")
+}
+
+model AiUsageDaily {
+  userId       String   @map("user_id")
+  usageDate    DateTime @map("usage_date") @db.Date
+  messageCount Int      @default(0) @map("message_count")
+  tokensTotal  Int      @default(0) @map("tokens_total")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, usageDate])
+  @@map("ai_usage_daily")
+}
+
+// ============================================================================
+// Editable Site & Creator Profile (Placeholders until creator supplies details)
+// ============================================================================
+
+model SiteProfile {
+  id                String   @id @default("default")
+  platformName      String   @default("Vichara") @map("platform_name")
+  creatorName       String?  @map("creator_name")
+  creatorTagline    String?  @map("creator_tagline")
+  creatorBio        String?  @map("creator_bio")
+  creatorMotivation String?  @map("creator_motivation")
+  creatorPhotoKey   String?  @map("creator_photo_key")
+  socialLinksJson   Json?    @map("social_links_json")
+  updatedAt         DateTime @updatedAt @map("updated_at")
+
+  @@map("site_profile")
+}
