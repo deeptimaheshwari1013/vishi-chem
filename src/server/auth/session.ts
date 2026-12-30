@@ -8,7 +8,7 @@ import {
   hashSessionToken,
 } from "@/server/auth/crypto";
 
-export const SESSION_COOKIE_NAME = "vishwatan_session";
+export const SESSION_COOKIE_NAME = "vishwanath_chemistry_session";
 
 export interface AuthenticatedUser {
   id: string;

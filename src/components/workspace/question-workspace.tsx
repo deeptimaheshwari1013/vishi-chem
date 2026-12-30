@@ -57,8 +57,8 @@ interface LocalAttemptEntry {
   attemptedAt: string;
 }
 
-const BOOKMARKS_KEY = "vishwatan-local-bookmarks";
-const ATTEMPTS_KEY = "vishwatan-local-attempts";
+const BOOKMARKS_KEY = "vishwanath-chemistry-local-bookmarks";
+const ATTEMPTS_KEY = "vishwanath-chemistry-local-attempts";
 
 export function QuestionWorkspace({
   question,
@@ -409,7 +409,7 @@ export function QuestionWorkspace({
           ) : (
             <Badge tone="hint">
               <FlaskConical className="h-3 w-3" aria-hidden="true" />
-              Concept Demo (Not a PYQ)
+              Concept Demo / Practice Drill (Not a PYQ)
             </Badge>
           )}
         </div>

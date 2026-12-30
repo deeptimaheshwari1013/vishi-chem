@@ -14,6 +14,12 @@ import {
   SANDBOX_QUESTIONS,
   SANDBOX_SUBJECTS,
 } from "./sandbox-data";
+import {
+  VARIANTS_PER_TEMPLATE,
+  filterChemTemplates,
+  generateQuestionSlice,
+  resolveGeneratedQuestionById,
+} from "./chem-generator";
 
 /**
  * Safe projection mapper — strips `answerKey`, `hints`, and `solutionSteps`
@@ -57,11 +63,13 @@ function hasDatabaseUrl(): boolean {
 export async function getTaxonomyTree(): Promise<TaxonomyTree> {
   if (!hasDatabaseUrl()) {
     const exams = SANDBOX_EXAMS.map((exam) => {
-      const matching = SANDBOX_QUESTIONS.filter((q) => q.examSlug === exam.slug);
+      const curated = SANDBOX_QUESTIONS.filter((q) => q.examSlug === exam.slug);
+      const genTemplates = filterChemTemplates({ exam: exam.slug });
+      const genCount = genTemplates.length * VARIANTS_PER_TEMPLATE;
       return {
         ...exam,
-        questionCount: matching.length,
-        authenticPyqCount: matching.filter((q) => q.isAuthenticPyq).length,
+        questionCount: curated.length + genCount,
+        authenticPyqCount: curated.filter((q) => q.isAuthenticPyq).length,
       };
     });
 
@@ -165,7 +173,7 @@ export async function listQuestions(
   if (!hasDatabaseUrl()) {
     const searchLower = filters.search?.trim().toLowerCase() ?? "";
 
-    const filtered = SANDBOX_QUESTIONS.filter((q) => {
+    const curatedMatches = SANDBOX_QUESTIONS.filter((q) => {
       if (filters.exam && q.examSlug !== filters.exam) return false;
       if (filters.subject && q.subjectSlug !== filters.subject) return false;
       if (filters.chapter && q.chapterSlug !== filters.chapter) return false;
@@ -196,14 +204,38 @@ export async function listQuestions(
       return true;
     });
 
-    const total = filtered.length;
+    // Parametric Chemistry Practice Engine (honestly tagged isAuthenticPyq: false)
+    const genTemplates =
+      filters.authenticOnly || filters.year !== undefined
+        ? []
+        : filterChemTemplates({
+            exam: filters.exam,
+            subject: filters.subject,
+            chapter: filters.chapter,
+            topic: filters.topic,
+            difficulty: filters.difficulty,
+            type: filters.type,
+            search: filters.search,
+          });
+
+    const genTotal = genTemplates.length * VARIANTS_PER_TEMPLATE;
+    const total = curatedMatches.length + genTotal;
     const totalPages = Math.max(1, Math.ceil(total / pageSize));
     const safePage = Math.min(page, totalPages);
-    const slice = filtered.slice((safePage - 1) * pageSize, safePage * pageSize);
+    const startOffset = (safePage - 1) * pageSize;
+
+    const curatedSlice = curatedMatches.slice(
+      startOffset,
+      startOffset + pageSize,
+    );
+    const remaining = pageSize - curatedSlice.length;
+    const genOffset = Math.max(0, startOffset - curatedMatches.length);
+    const genSlice =
+      remaining > 0 ? generateQuestionSlice(genTemplates, genOffset, remaining) : [];
 
     return {
       mode: "sandbox",
-      items: slice.map(toListItemDTO),
+      items: [...curatedSlice, ...genSlice].map(toListItemDTO),
       total,
       page: safePage,
       pageSize,
@@ -343,6 +375,8 @@ export async function getServerQuestionById(
   id: string,
 ): Promise<{ mode: "database" | "sandbox"; record: ServerQuestionRecord } | null> {
   if (!hasDatabaseUrl()) {
+    const generated = resolveGeneratedQuestionById(id);
+    if (generated) return { mode: "sandbox", record: generated };
     const found = SANDBOX_QUESTIONS.find((q) => q.id === id);
     return found ? { mode: "sandbox", record: found } : null;
   }

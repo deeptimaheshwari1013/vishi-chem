@@ -19,7 +19,7 @@ const querySchema = z.object({
     .transform((v) => v === "true")
     .optional(),
   search: z.string().trim().max(120).optional(),
-  page: z.coerce.number().int().min(1).max(1000).default(1),
+  page: z.coerce.number().int().min(1).max(10000).default(1),
   pageSize: z.coerce.number().int().min(1).max(50).default(12),
 });
 

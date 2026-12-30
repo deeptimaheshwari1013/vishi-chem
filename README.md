@@ -1,4 +1,4 @@
-# Vichara (Placeholder Brand) — Competitive Examination Learning Platform
+# VISHWANATH-CHEMISTRY — Competitive Examination Learning Platform
 
 A complete, learning-first competitive examination platform for **JEE Main**, **JEE Advanced**, **NEET UG**, and national **Science Olympiads** (**NSEC**, **IOQC**, and extensible to more).
 

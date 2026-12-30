@@ -52,15 +52,15 @@ export default async function QuestionsPage({
       <main className="mx-auto max-w-7xl space-y-6 px-5 py-10 sm:px-6 sm:py-12">
         <div className="space-y-2">
           <p className="font-mono text-xs font-medium uppercase tracking-wider text-accent">
-            Question Bank
+            Chemistry Question Bank
           </p>
           <h1 className="font-serif text-3xl font-medium tracking-tight sm:text-4xl">
-            Browse &amp; filter practice problems
+            Browse Chemistry problems by level &amp; branch
           </h1>
           <p className="max-w-2xl text-sm leading-relaxed text-ink-muted sm:text-base">
-            Filter by examination, subject, chapter, topic, year, difficulty,
-            and question format. Answers and solutions remain strictly hidden
-            until you choose to reveal them.
+            Pure Chemistry across Physical, Organic, and Inorganic branches —
+            organized into Foundation (NEET), JEE Main, JEE Advanced, and
+            Olympiad (NSEC / IOQC) levels.
           </p>
         </div>
 

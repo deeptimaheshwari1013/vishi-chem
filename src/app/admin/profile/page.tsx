@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 
 export default function AdminProfilePage() {
-  const [platformName, setPlatformName] = useState("Vichara");
+  const [platformName, setPlatformName] = useState("VISHWANATH-CHEMISTRY");
   const [creatorName, setCreatorName] = useState("");
   const [creatorTagline, setCreatorTagline] = useState("");
   const [creatorBio, setCreatorBio] = useState("");

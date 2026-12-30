@@ -265,15 +265,15 @@ export function QuestionBankClient({
         }))}
       />
 
-      {/* Subject */}
+      {/* Branch */}
       <FilterSelect
         id="filter-subject"
-        label="Subject"
+        label="Chemistry Branch"
         value={subject}
         onChange={(v) =>
           updateFilters({ subject: v || null, chapter: null, topic: null })
         }
-        placeholder="All Subjects"
+        placeholder="All Branches"
         options={availableSubjects.map((s) => ({
           value: s.slug,
           label: s.name,
@@ -328,15 +328,15 @@ export function QuestionBankClient({
       {/* Difficulty */}
       <FilterSelect
         id="filter-difficulty"
-        label="Difficulty"
+        label="Question Level"
         value={difficulty}
         onChange={(v) => updateFilters({ difficulty: v || null })}
-        placeholder="All Difficulties"
+        placeholder="All Levels"
         options={[
-          { value: "EASY", label: "Easy" },
-          { value: "MEDIUM", label: "Medium" },
-          { value: "HARD", label: "Hard" },
-          { value: "OLYMPIAD", label: "Olympiad" },
+          { value: "EASY", label: "Level 1 · Easy (Foundation / NEET)" },
+          { value: "MEDIUM", label: "Level 2 · Medium (JEE Main)" },
+          { value: "HARD", label: "Level 3 · Hard (JEE Advanced)" },
+          { value: "OLYMPIAD", label: "Level 4 · Olympiad (NSEC / IOQC)" },
         ]}
       />
 
@@ -387,6 +387,36 @@ export function QuestionBankClient({
 
   return (
     <div className="space-y-6">
+        <div className="space-y-1.5">
+          <p className="text-xs font-medium text-ink-muted">Question Level</p>
+          <div className="flex flex-wrap gap-2">
+            {[
+              { value: "", label: "All Levels" },
+              { value: "EASY", label: "Easy · Foundation" },
+              { value: "MEDIUM", label: "Medium · JEE Main" },
+              { value: "HARD", label: "Hard · JEE Adv" },
+              { value: "OLYMPIAD", label: "Olympiad · NSEC / IOQC" },
+            ].map((lvl) => {
+              const active = difficulty === lvl.value;
+              return (
+                <button
+                  key={lvl.label}
+                  type="button"
+                  onClick={() => updateFilters({ difficulty: lvl.value || null })}
+                  className={cn(
+                    "cursor-pointer rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors",
+                    active
+                      ? "border-accent bg-accent text-accent-ink"
+                      : "border-border bg-surface text-ink-muted hover:border-border-strong hover:text-ink",
+                  )}
+                >
+                  {lvl.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
       {/* Honest Mode Banner */}
       {result.mode === "sandbox" && (
         <div
@@ -400,16 +430,15 @@ export function QuestionBankClient({
             />
             <p className="text-xs leading-relaxed text-ink-muted sm:text-sm">
               <strong className="font-medium text-ink">
-                Sandbox Preview Mode:
+                Pure Chemistry Practice Engine Active ({result.total.toLocaleString()} matching):
               </strong>{" "}
-              PostgreSQL is not connected yet, so the bank shows original
-              illustrative concept problems (clearly tagged{" "}
-              <span className="font-mono">DEMO</span>). No fabricated PYQs are
-              included.
+              Generated with exact chemical formulas and step-by-step derivations
+              for Physical, Inorganic, and Organic Chemistry. Strictly labelled as{" "}
+              <span className="font-mono">Practice Drill</span> — zero fabricated PYQs.
             </p>
           </div>
           <Badge tone="hint" className="w-fit shrink-0">
-            Zero spoilers exposed
+            Chemistry Only
           </Badge>
         </div>
       )}
@@ -563,7 +592,7 @@ export function QuestionBankClient({
                       </span>
                       <Badge tone="accent">{item.examShortName}</Badge>
                       <Badge tone="outline">{item.subjectName}</Badge>
-                      <Badge tone={diff.tone}>{diff.label}</Badge>
+                      <Badge tone={diff.tone}>{diff.shortLabel}</Badge>
                       <Badge tone="neutral">
                         {QUESTION_TYPE_LABELS[item.questionType]}
                       </Badge>
@@ -577,7 +606,7 @@ export function QuestionBankClient({
                     ) : (
                       <Badge tone="hint">
                         <FlaskConical className="h-3 w-3" aria-hidden="true" />
-                        Concept Demo
+                        Practice Drill
                       </Badge>
                     )}
                   </div>
@@ -783,7 +812,7 @@ export function QuestionBankClient({
                     {QUESTION_TYPE_LABELS[previewItem.questionType]}
                   </Badge>
                   <Badge tone={DIFFICULTY_META[previewItem.difficulty].tone}>
-                    {DIFFICULTY_META[previewItem.difficulty].label}
+                    {DIFFICULTY_META[previewItem.difficulty].shortLabel}
                   </Badge>
                 </div>
 

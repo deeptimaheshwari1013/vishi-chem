@@ -5,14 +5,11 @@ import type {
 } from "@/lib/domain/question-bank-types";
 
 /**
- * SERVER-ONLY Sandbox / Illustrative Concept Dataset.
+ * Pure Chemistry Taxonomy & Curated Conceptual Seed Fixtures.
  *
- * IMPORTANT:
- * - Zero fabricated PYQs: every item below has `isAuthenticPyq: false`,
- *   `examYear: null`, and explicit `licenseStatus: "ORIGINAL"` labelling.
- * - Used ONLY when PostgreSQL `DATABASE_URL` is not configured, so the UI,
- *   filters, math rendering, and (upcoming) 3-stage workspace can be explored
- *   honestly before authentic PYQs are imported through the Admin CMS.
+ * ZERO Physics, Mathematics, or Biology subjects.
+ * ZERO fabricated PYQs: every curated entry is explicitly tagged
+ * `isAuthenticPyq: false`, `examYear: null`, `licenseStatus: "ORIGINAL"`.
  */
 
 export const SANDBOX_EXAMS: Omit<
@@ -20,31 +17,31 @@ export const SANDBOX_EXAMS: Omit<
   "questionCount" | "authenticPyqCount"
 >[] = [
   {
-    slug: "jee-main",
-    name: "JEE Main",
-    shortName: "JEE Main",
-    category: "ENGINEERING",
-    description:
-      "Authentic previous-year questions focused on speed, conceptual clarity, and numerical precision.",
-    subjectSlugs: ["physics", "chemistry", "mathematics"],
-  },
-  {
-    slug: "jee-advanced",
-    name: "JEE Advanced",
-    shortName: "JEE Adv",
-    category: "ENGINEERING",
-    description:
-      "Multi-concept and higher-order problems trained through progressive hints and animated derivations.",
-    subjectSlugs: ["physics", "chemistry", "mathematics"],
-  },
-  {
     slug: "neet-ug",
-    name: "NEET UG",
+    name: "NEET UG Chemistry",
     shortName: "NEET UG",
     category: "MEDICAL",
     description:
-      "Concept-driven practice across Physics, Chemistry, and Biology with visual process walkthroughs.",
-    subjectSlugs: ["physics", "chemistry", "biology"],
+      "NCERT-aligned conceptual and rapid-calculation Chemistry across Physical, Organic, and Inorganic branches.",
+    subjectSlugs: ["physical-chemistry", "organic-chemistry", "inorganic-chemistry"],
+  },
+  {
+    slug: "jee-main",
+    name: "JEE Main Chemistry",
+    shortName: "JEE Main",
+    category: "ENGINEERING",
+    description:
+      "Precision numericals, equilibrium, kinetics, periodic trends, and named organic reactions.",
+    subjectSlugs: ["physical-chemistry", "organic-chemistry", "inorganic-chemistry"],
+  },
+  {
+    slug: "jee-advanced",
+    name: "JEE Advanced Chemistry",
+    shortName: "JEE Adv",
+    category: "ENGINEERING",
+    description:
+      "Multi-concept Physical, Inorganic, and Organic problems trained with progressive hints and step-by-step derivations.",
+    subjectSlugs: ["physical-chemistry", "organic-chemistry", "inorganic-chemistry"],
   },
   {
     slug: "nsec",
@@ -52,8 +49,8 @@ export const SANDBOX_EXAMS: Omit<
     shortName: "NSEC",
     category: "OLYMPIAD",
     description:
-      "Olympiad-level Chemistry problems emphasizing physical intuition, mechanisms, and analytical rigor.",
-    subjectSlugs: ["chemistry"],
+      "National Olympiad-level Chemistry emphasizing physical intuition, spectroscopy, thermodynamics, and mechanisms.",
+    subjectSlugs: ["physical-chemistry", "organic-chemistry", "inorganic-chemistry"],
   },
   {
     slug: "ioqc",
@@ -61,471 +58,159 @@ export const SANDBOX_EXAMS: Omit<
     shortName: "IOQC",
     category: "OLYMPIAD",
     description:
-      "Extended subjective and multi-stage Olympiad problems with structured self-assessment rubrics.",
-    subjectSlugs: ["chemistry"],
+      "Extended analytical and subjective Chemistry Olympiad problems with structured self-assessment rubrics.",
+    subjectSlugs: ["physical-chemistry", "organic-chemistry", "inorganic-chemistry"],
   },
 ];
 
 export const SANDBOX_SUBJECTS: TaxonomySubject[] = [
   {
-    slug: "physics",
-    name: "Physics",
+    slug: "physical-chemistry",
+    name: "Physical Chemistry",
     chapters: [
       {
-        slug: "mechanics-energy",
-        name: "Work, Energy & Power",
-        subjectSlug: "physics",
+        slug: "mole-concept-stoichiometry",
+        name: "Mole Concept & Stoichiometry",
+        subjectSlug: "physical-chemistry",
         topics: [
-          { slug: "conservation-of-energy", name: "Conservation of Energy" },
-          { slug: "work-energy-theorem", name: "Work–Energy Theorem" },
+          { slug: "molarity-solutions", name: "Molarity & Dilution" },
+          { slug: "ideal-gas-law", name: "Ideal Gas Law" },
         ],
       },
       {
-        slug: "electrostatics",
-        name: "Electrostatics",
-        subjectSlug: "physics",
+        slug: "atomic-structure",
+        name: "Atomic Structure",
+        subjectSlug: "physical-chemistry",
         topics: [
-          { slug: "gauss-law", name: "Gauss's Law" },
-          { slug: "electric-potential", name: "Electric Potential" },
+          { slug: "bohr-model", name: "Bohr Model & Energy Levels" },
+          { slug: "de-broglie", name: "de Broglie Wavelength" },
         ],
       },
       {
-        slug: "ray-optics",
-        name: "Ray Optics",
-        subjectSlug: "physics",
-        topics: [{ slug: "thin-lenses", name: "Thin Lenses" }],
+        slug: "chemical-thermodynamics",
+        name: "Chemical Thermodynamics",
+        subjectSlug: "physical-chemistry",
+        topics: [
+          { slug: "gibbs-energy", name: "Gibbs Energy & Spontaneity" },
+          { slug: "entropy-mixing", name: "Entropy of Mixing" },
+        ],
+      },
+      {
+        slug: "chemical-equilibrium",
+        name: "Chemical & Ionic Equilibrium",
+        subjectSlug: "physical-chemistry",
+        topics: [
+          { slug: "ph-acids-bases", name: "pH & Buffers" },
+          { slug: "le-chatelier", name: "Le Chatelier's Principle" },
+          { slug: "gibbs-equilibrium-k", name: "Gibbs Energy & K" },
+        ],
+      },
+      {
+        slug: "chemical-kinetics",
+        name: "Chemical Kinetics",
+        subjectSlug: "physical-chemistry",
+        topics: [
+          { slug: "first-order-kinetics", name: "First-Order Reactions & Half-Life" },
+          { slug: "arrhenius-equation", name: "Arrhenius Equation" },
+        ],
+      },
+      {
+        slug: "electrochemistry",
+        name: "Electrochemistry",
+        subjectSlug: "physical-chemistry",
+        topics: [
+          { slug: "nernst-equation", name: "Nernst Equation" },
+          { slug: "faraday-electrolysis", name: "Faraday's Laws" },
+        ],
+      },
+      {
+        slug: "solutions-colligative",
+        name: "Solutions & Colligative Properties",
+        subjectSlug: "physical-chemistry",
+        topics: [
+          { slug: "osmotic-pressure", name: "Osmotic Pressure" },
+          { slug: "freezing-point-depression", name: "Freezing Point Depression" },
+        ],
       },
     ],
   },
   {
-    slug: "chemistry",
-    name: "Chemistry",
+    slug: "inorganic-chemistry",
+    name: "Inorganic Chemistry",
     chapters: [
       {
-        slug: "chemical-equilibrium",
-        name: "Chemical Equilibrium",
-        subjectSlug: "chemistry",
+        slug: "chemical-bonding",
+        name: "Chemical Bonding & MOT",
+        subjectSlug: "inorganic-chemistry",
         topics: [
-          { slug: "le-chatelier", name: "Le Chatelier's Principle" },
-          { slug: "gibbs-energy-equilibrium", name: "Gibbs Energy & K" },
-        ],
-      },
-      {
-        slug: "thermodynamics-chem",
-        name: "Chemical Thermodynamics",
-        subjectSlug: "chemistry",
-        topics: [
-          { slug: "entropy-spontaneity", name: "Entropy & Spontaneity" },
+          { slug: "bond-order-mot", name: "Molecular Orbital Theory & Bond Order" },
+          { slug: "vsepr-hybridization", name: "VSEPR & Hybridization" },
         ],
       },
       {
         slug: "coordination-compounds",
         name: "Coordination Compounds",
-        subjectSlug: "chemistry",
+        subjectSlug: "inorganic-chemistry",
         topics: [
-          { slug: "crystal-field-theory", name: "Crystal Field Theory" },
+          { slug: "crystal-field-theory", name: "Crystal Field Theory & CFSE" },
+          { slug: "magnetic-moment", name: "Spin-Only Magnetic Moment" },
+        ],
+      },
+      {
+        slug: "periodic-properties",
+        name: "Periodic Classification & Trends",
+        subjectSlug: "inorganic-chemistry",
+        topics: [
+          { slug: "effective-nuclear-charge", name: "Ionization Energy & Trends" },
         ],
       },
     ],
   },
   {
-    slug: "mathematics",
-    name: "Mathematics",
+    slug: "organic-chemistry",
+    name: "Organic Chemistry",
     chapters: [
       {
-        slug: "definite-integration",
-        name: "Definite Integration",
-        subjectSlug: "mathematics",
+        slug: "goc-isomerism",
+        name: "General Organic Chemistry & Isomerism",
+        subjectSlug: "organic-chemistry",
         topics: [
-          { slug: "king-property", name: "Symmetry Properties" },
-          { slug: "area-under-curve", name: "Area Under Curve" },
+          { slug: "degree-of-unsaturation", name: "Degree of Unsaturation (DBE)" },
+          { slug: "aromaticity-huckel", name: "Aromaticity & Hückel's Rule" },
         ],
       },
       {
-        slug: "matrices-determinants",
-        name: "Matrices & Determinants",
-        subjectSlug: "mathematics",
-        topics: [{ slug: "eigen-traces", name: "Trace & Determinant" }],
-      },
-    ],
-  },
-  {
-    slug: "biology",
-    name: "Biology",
-    chapters: [
-      {
-        slug: "cellular-respiration",
-        name: "Respiration in Plants",
-        subjectSlug: "biology",
+        slug: "reaction-mechanisms",
+        name: "Reaction Mechanisms & Stereochemistry",
+        subjectSlug: "organic-chemistry",
         topics: [
-          { slug: "glycolysis-krebs", name: "Glycolysis & Krebs Cycle" },
-          { slug: "oxidative-phosphorylation", name: "Electron Transport Chain" },
+          { slug: "sn1-sn2", name: "SN1 vs SN2 Substitution" },
+          { slug: "acid-base-strength", name: "Organic Acid–Base Strength" },
         ],
-      },
-      {
-        slug: "molecular-genetics",
-        name: "Molecular Basis of Inheritance",
-        subjectSlug: "biology",
-        topics: [{ slug: "dna-replication", name: "DNA Replication" }],
       },
     ],
   },
 ];
 
-const DEMO_SOURCE = "Sandbox Concept Problem (Original — Not a PYQ)";
+const CURATED_SOURCE = "VISHWANATH-CHEMISTRY Curated Concept Problem (Original — Not a PYQ)";
 
 export const SANDBOX_QUESTIONS: ServerQuestionRecord[] = [
   {
-    id: "sandbox-phy-01",
-    publicCode: "DEMO-JEEM-PHY-01",
-    title: "Speed at the Bottom of a Smooth Track",
-    examSlug: "jee-main",
-    examShortName: "JEE Main",
-    subjectSlug: "physics",
-    subjectName: "Physics",
-    chapterSlug: "mechanics-energy",
-    chapterName: "Work, Energy & Power",
-    topics: [{ slug: "conservation-of-energy", name: "Conservation of Energy" }],
-    examYear: null,
-    paperLabel: "Concept Demo",
-    questionType: "MCQ_SINGLE",
-    difficulty: "EASY",
-    promptMarkdown:
-      "A small block of mass $m$ is released from rest at the top of a smooth curved track of vertical height $h = 0.8\\text{ m}$. Taking $g = 10\\text{ m/s}^2$, find its speed when it reaches the lowest point.",
-    options: {
-      kind: "MCQ_SINGLE",
-      choices: [
-        { id: "A", label: "A", contentMarkdown: "$2\\text{ m/s}$" },
-        { id: "B", label: "B", contentMarkdown: "$4\\text{ m/s}$" },
-        { id: "C", label: "C", contentMarkdown: "$4\\sqrt{2}\\text{ m/s}$" },
-        { id: "D", label: "D", contentMarkdown: "$8\\text{ m/s}$" },
-      ],
-    },
-    answerKey: { kind: "MCQ_SINGLE", correctOptionId: "B" },
-    scoringConfig: {
-      correctMarks: 4,
-      incorrectMarks: -1,
-      unattemptedMarks: 0,
-      partialCreditMode: "none",
-    },
-    youtubeVideoId: null,
-    youtubeStartSec: null,
-    videoTitle: null,
-    isAuthenticPyq: false,
-    sourceName: DEMO_SOURCE,
-    sourceReference: "Internal sandbox fixture",
-    licenseStatus: "ORIGINAL",
-    attributionNote: "Original illustrative problem for testing the learning workspace.",
-    status: "PUBLISHED",
-    hints: [
-      {
-        level: 1,
-        title: "Check non-conservative forces",
-        contentMarkdown:
-          "Since the track is smooth, check whether friction or any other dissipative force performs work.",
-        hintKind: "CONCEPT",
-      },
-      {
-        level: 2,
-        title: "Work done by normal reaction",
-        contentMarkdown:
-          "The normal force $\\vec{N}$ is always perpendicular to the instantaneous velocity $\\vec{v}$, so $W_N = 0$.",
-        hintKind: "PRINCIPLE",
-      },
-      {
-        level: 3,
-        title: "Energy balance",
-        contentMarkdown:
-          "Set total mechanical energy at the top ($mgh$) equal to total energy at the bottom ($\\frac{1}{2}mv^2$).",
-        hintKind: "APPROACH",
-      },
-    ],
-    solutionSteps: [
-      {
-        stepOrder: 1,
-        title: "Identify forces doing work",
-        narrationMarkdown:
-          "Choose the lowest horizontal level as zero potential energy ($y = 0$). Normal reaction stays perpendicular to displacement, so only gravity performs work.",
-        equationLatex: "W_N = \\int \\vec{N}\\cdot d\\vec{s} = 0",
-        transitionNote: "Hence mechanical energy $E = K + U$ is conserved.",
-        visualPayload: {
-          type: "svg_scene",
-          viewBox: [0, 0, 260, 155],
-          activeLayers: ["track", "block-top", "height-guide"],
-          primitives: [
-            { shape: "path", layer: "track", d: "M 38 38 C 52 98, 92 125, 170 125", fill: "none", stroke: "var(--accent)", strokeWidth: 3 },
-            { shape: "rect", layer: "block-top", x: 33, y: 24, width: 16, height: 16, rx: 3, fill: "var(--accent)", stroke: "none", strokeWidth: 1 },
-            { shape: "line", layer: "height-guide", x1: 24, y1: 38, x2: 24, y2: 125, stroke: "var(--hint)", strokeWidth: 1.5, dashed: false, markerEnd: "none" },
-            { shape: "label", layer: "height-guide", x: 14, y: 84, text: "h", color: "var(--hint)", anchor: "middle" },
-          ],
-          caption: "Frictionless track with reference height y = 0.",
-        },
-        isFinalAnswer: false,
-        durationMs: 2600,
-        sourceKind: "VERIFIED_AUTHOR",
-      },
-      {
-        stepOrder: 2,
-        title: "Apply conservation of mechanical energy",
-        narrationMarkdown:
-          "Starting from rest at height $h$, all potential energy converts into kinetic energy at the bottom.",
-        equationLatex: "mgh = \\frac{1}{2}mv^2 \\implies v = \\sqrt{2gh}",
-        transitionNote: "Mass $m$ cancels out completely.",
-        visualPayload: { type: "equation_only" },
-        isFinalAnswer: false,
-        durationMs: 2400,
-        sourceKind: "VERIFIED_AUTHOR",
-      },
-      {
-        stepOrder: 3,
-        title: "Substitute numerical values",
-        narrationMarkdown: "Plug in $g = 10\\text{ m/s}^2$ and $h = 0.8\\text{ m}$.",
-        equationLatex: "v = \\sqrt{2(10)(0.8)} = \\sqrt{16} = 4\\text{ m/s}",
-        visualPayload: { type: "equation_only" },
-        isFinalAnswer: true,
-        durationMs: 2400,
-        sourceKind: "VERIFIED_AUTHOR",
-      },
-    ],
-  },
-  {
-    id: "sandbox-phy-02",
-    publicCode: "DEMO-JEEA-PHY-01",
-    title: "Gauss's Law & Uniformly Charged Sphere",
-    examSlug: "jee-advanced",
-    examShortName: "JEE Adv",
-    subjectSlug: "physics",
-    subjectName: "Physics",
-    chapterSlug: "electrostatics",
-    chapterName: "Electrostatics",
-    topics: [
-      { slug: "gauss-law", name: "Gauss's Law" },
-      { slug: "electric-potential", name: "Electric Potential" },
-    ],
-    examYear: null,
-    paperLabel: "Concept Demo",
-    questionType: "MCQ_MULTI",
-    difficulty: "HARD",
-    promptMarkdown:
-      "A solid insulating sphere of radius $R$ carries a uniform volume charge density $\\rho$. Which of the following statements about the electric field magnitude $E(r)$ and potential $V(r)$ (with $V(\\infty)=0$) are **correct**?",
-    options: {
-      kind: "MCQ_MULTI",
-      choices: [
-        {
-          id: "A",
-          label: "A",
-          contentMarkdown: "For $r < R$, $E(r)$ increases linearly with $r$.",
-        },
-        {
-          id: "B",
-          label: "B",
-          contentMarkdown: "At the center ($r = 0$), both $E = 0$ and $V = 0$.",
-        },
-        {
-          id: "C",
-          label: "C",
-          contentMarkdown: "For $r > R$, $E(r)$ behaves like a point charge located at the center.",
-        },
-        {
-          id: "D",
-          label: "D",
-          contentMarkdown: "The potential at the center is $\\frac{3}{2}$ times the potential at the surface.",
-        },
-      ],
-    },
-    answerKey: { kind: "MCQ_MULTI", correctOptionIds: ["A", "C", "D"] },
-    scoringConfig: {
-      correctMarks: 4,
-      incorrectMarks: -2,
-      unattemptedMarks: 0,
-      partialCreditMode: "jee_adv_multi",
-    },
-    youtubeVideoId: null,
-    youtubeStartSec: null,
-    videoTitle: null,
-    isAuthenticPyq: false,
-    sourceName: DEMO_SOURCE,
-    sourceReference: "Internal sandbox fixture",
-    licenseStatus: "ORIGINAL",
-    attributionNote: "Original multi-select concept check.",
-    status: "PUBLISHED",
-    hints: [
-      {
-        level: 1,
-        title: "Use spherical symmetry",
-        contentMarkdown:
-          "Apply Gauss's law over a concentric spherical surface of radius $r$ for both $r < R$ and $r > R$.",
-        hintKind: "CONCEPT",
-      },
-      {
-        level: 2,
-        title: "Recall potential is a line integral of E",
-        contentMarkdown:
-          "Zero electric field at a point does not imply zero potential — integrate $E(r)$ from $\\infty$ to $0$.",
-        hintKind: "COMMON_PITFALL",
-      },
-    ],
-    solutionSteps: [
-      {
-        stepOrder: 1,
-        title: "Electric field inside and outside",
-        narrationMarkdown:
-          "By Gauss's law, the enclosed charge scales as $r^3$ inside and remains fixed at $Q$ outside.",
-        equationLatex:
-          "E(r) = \\begin{cases} \\dfrac{\\rho r}{3\\varepsilon_0} = \\dfrac{kQr}{R^3}, & r < R \\\\[8pt] \\dfrac{kQ}{r^2}, & r \\ge R \\end{cases}",
-        visualPayload: {
-          type: "plot_2d",
-          xDomain: [0, 3],
-          yDomain: [0, 1.3],
-          xLabel: "r / R",
-          yLabel: "E / E_surface",
-          series: [
-            {
-              id: "inside",
-              label: "Inside (linear)",
-              points: [
-                [0, 0],
-                [1, 1],
-              ],
-              color: "var(--accent)",
-              dashed: false,
-              revealInStep: true,
-            },
-            {
-              id: "outside",
-              label: "Outside (1/r²)",
-              points: [
-                [1, 1],
-                [1.4, 0.51],
-                [2, 0.25],
-                [2.8, 0.13],
-              ],
-              color: "var(--hint)",
-              dashed: false,
-              revealInStep: true,
-            },
-          ],
-          markers: [{ x: 1, y: 1, label: "r = R" }],
-        },
-        isFinalAnswer: false,
-        durationMs: 2800,
-        sourceKind: "VERIFIED_AUTHOR",
-      },
-      {
-        stepOrder: 2,
-        title: "Compute potential at the center",
-        narrationMarkdown:
-          "Integrate $-E\\,dr$ from the surface $R$ to the center $0$ and add the surface potential $V(R) = kQ/R$.",
-        equationLatex:
-          "V(0) = \\frac{kQ}{R} + \\int_0^R \\frac{kQr}{R^3}\\,dr = \\frac{kQ}{R} + \\frac{kQ}{2R} = \\frac{3}{2}V(R)",
-        visualPayload: { type: "equation_only" },
-        isFinalAnswer: true,
-        durationMs: 2800,
-        sourceKind: "VERIFIED_AUTHOR",
-      },
-    ],
-  },
-  {
-    id: "sandbox-math-01",
-    publicCode: "DEMO-JEEM-MATH-01",
-    title: "Symmetry Evaluation of a Definite Integral",
-    examSlug: "jee-main",
-    examShortName: "JEE Main",
-    subjectSlug: "mathematics",
-    subjectName: "Mathematics",
-    chapterSlug: "definite-integration",
-    chapterName: "Definite Integration",
-    topics: [{ slug: "king-property", name: "Symmetry Properties" }],
-    examYear: null,
-    paperLabel: "Concept Demo",
-    questionType: "NUMERICAL",
-    difficulty: "MEDIUM",
-    promptMarkdown:
-      "Evaluate the definite integral $I = \\dfrac{4}{\\pi}\\displaystyle\\int_{0}^{\\pi/2} \\frac{\\sin^5 x}{\\sin^5 x + \\cos^5 x}\\,dx$. Enter your numerical answer.",
-    options: {
-      kind: "NUMERICAL",
-      decimalPlaces: 2,
-      inputHint: "Enter an integer or decimal (e.g., 1)",
-    },
-    answerKey: {
-      kind: "NUMERICAL",
-      value: 1,
-      absTolerance: 0.01,
-      relTolerance: 0,
-    },
-    scoringConfig: {
-      correctMarks: 4,
-      incorrectMarks: -1,
-      unattemptedMarks: 0,
-      partialCreditMode: "none",
-    },
-    youtubeVideoId: null,
-    youtubeStartSec: null,
-    videoTitle: null,
-    isAuthenticPyq: false,
-    sourceName: DEMO_SOURCE,
-    sourceReference: "Internal sandbox fixture",
-    licenseStatus: "ORIGINAL",
-    attributionNote: "Classic symmetry property demonstration.",
-    status: "PUBLISHED",
-    hints: [
-      {
-        level: 1,
-        title: "Avoid expanding powers of sin x",
-        contentMarkdown:
-          "Look at the symmetry between the numerator and denominator under $x \\mapsto \\frac{\\pi}{2} - x$.",
-        hintKind: "CONCEPT",
-      },
-      {
-        level: 2,
-        title: "Add the original and transformed integrals",
-        contentMarkdown:
-          "Let $J = \\int_0^{\\pi/2} f(x)\\,dx$. Compute $2J = \\int_0^{\\pi/2} [f(x) + f(\\pi/2 - x)]\\,dx$.",
-        hintKind: "APPROACH",
-      },
-    ],
-    solutionSteps: [
-      {
-        stepOrder: 1,
-        title: "Apply the symmetry substitution",
-        narrationMarkdown:
-          "Let $J = \\int_0^{\\pi/2} \\frac{\\sin^5 x}{\\sin^5 x + \\cos^5 x}\\,dx$. Replace $x$ with $\\frac{\\pi}{2} - x$.",
-        equationLatex: "J = \\int_{0}^{\\pi/2} \\frac{\\cos^5 x}{\\cos^5 x + \\sin^5 x}\\,dx",
-        visualPayload: { type: "equation_only" },
-        isFinalAnswer: false,
-        durationMs: 2400,
-        sourceKind: "VERIFIED_AUTHOR",
-      },
-      {
-        stepOrder: 2,
-        title: "Add both equations and scale",
-        narrationMarkdown:
-          "Adding the two integrals cancels the fraction to $1$. Then multiply by $\\frac{4}{\\pi}$.",
-        equationLatex:
-          "2J = \\int_0^{\\pi/2} 1\\,dx = \\frac{\\pi}{2} \\implies J = \\frac{\\pi}{4} \\implies I = \\frac{4}{\\pi}\\cdot\\frac{\\pi}{4} = 1",
-        visualPayload: { type: "equation_only" },
-        isFinalAnswer: true,
-        durationMs: 2600,
-        sourceKind: "VERIFIED_AUTHOR",
-      },
-    ],
-  },
-  {
-    id: "sandbox-chem-01",
-    publicCode: "DEMO-NSEC-CHEM-01",
-    title: "Equilibrium Shift & Gibbs Free Energy",
+    id: "chem-curated-01",
+    publicCode: "VC-CUR-EQ-01",
+    title: "Equilibrium Shift & van 't Hoff Equation",
     examSlug: "nsec",
     examShortName: "NSEC",
-    subjectSlug: "chemistry",
-    subjectName: "Chemistry",
+    subjectSlug: "physical-chemistry",
+    subjectName: "Physical Chemistry",
     chapterSlug: "chemical-equilibrium",
-    chapterName: "Chemical Equilibrium",
+    chapterName: "Chemical & Ionic Equilibrium",
     topics: [
       { slug: "le-chatelier", name: "Le Chatelier's Principle" },
-      { slug: "gibbs-energy-equilibrium", name: "Gibbs Energy & K" },
+      { slug: "gibbs-equilibrium-k", name: "Gibbs Energy & K" },
     ],
     examYear: null,
-    paperLabel: "Concept Demo",
+    paperLabel: "Curated Concept",
     questionType: "ASSERTION_REASON",
     difficulty: "OLYMPIAD",
     promptMarkdown:
@@ -554,18 +239,25 @@ export const SANDBOX_QUESTIONS: ServerQuestionRecord[] = [
     youtubeStartSec: null,
     videoTitle: null,
     isAuthenticPyq: false,
-    sourceName: DEMO_SOURCE,
-    sourceReference: "Internal sandbox fixture",
+    sourceName: CURATED_SOURCE,
+    sourceReference: "Curated Chemistry Seed #01",
     licenseStatus: "ORIGINAL",
-    attributionNote: "Original thermodynamics-equilibrium concept check.",
+    attributionNote: "Original conceptual problem for VISHWANATH-CHEMISTRY.",
     status: "PUBLISHED",
     hints: [
       {
         level: 1,
         title: "Connect thermodynamics to K",
         contentMarkdown:
-          "Use the van 't Hoff differential form relating $\\ln K_p$ to $\\Delta H^\\circ$ and $T$.",
+          "Relate $\\ln K_p$ to $\\Delta G^\\circ = \\Delta H^\\circ - T\\Delta S^\\circ$ and differentiate with respect to temperature.",
         hintKind: "PRINCIPLE",
+      },
+      {
+        level: 2,
+        title: "Check the sign of ΔH°",
+        contentMarkdown:
+          "For an endothermic process ($\\Delta H^\\circ > 0$), does $\\ln K_p$ increase or decrease as $T$ rises?",
+        hintKind: "APPROACH",
       },
     ],
     solutionSteps: [
@@ -573,110 +265,33 @@ export const SANDBOX_QUESTIONS: ServerQuestionRecord[] = [
         stepOrder: 1,
         title: "Apply the van 't Hoff equation",
         narrationMarkdown:
-          "Differentiating $\\ln K_p = -\\Delta G^\\circ / RT$ with respect to $T$ links temperature dependence directly to the sign of $\\Delta H^\\circ$.",
-        equationLatex: "\\frac{d(\\ln K_p)}{dT} = \\frac{\\Delta H^\\circ}{RT^2}",
+          "Differentiating $\\ln K_p = -\\Delta H^\\circ/(RT) + \\Delta S^\\circ/R$ gives the temperature dependence of $K_p$.",
+        equationLatex: "\\frac{d(\\ln K_p)}{dT} = \\frac{\\Delta H^\\circ}{RT^2} > 0",
         visualPayload: {
           type: "chem_equation",
           equationMhchem: "\\ce{N2O4(g) <=> 2NO2(g)}",
           conditions: "ΔH° > 0 (endothermic dissociation)",
-          mechanismNotes: ["Higher T increases K_p", "Shifts toward more NO₂(g)"],
+          mechanismNotes: ["Higher T raises Kp", "Equilibrium shifts toward NO₂(g)"],
         },
         isFinalAnswer: true,
-        durationMs: 2600,
+        durationMs: 2800,
         sourceKind: "VERIFIED_AUTHOR",
       },
     ],
   },
   {
-    id: "sandbox-bio-01",
-    publicCode: "DEMO-NEET-BIO-01",
-    title: "Cellular Respiration Pathways & Locations",
-    examSlug: "neet-ug",
-    examShortName: "NEET UG",
-    subjectSlug: "biology",
-    subjectName: "Biology",
-    chapterSlug: "cellular-respiration",
-    chapterName: "Respiration in Plants",
-    topics: [
-      { slug: "glycolysis-krebs", name: "Glycolysis & Krebs Cycle" },
-      { slug: "oxidative-phosphorylation", name: "Electron Transport Chain" },
-    ],
-    examYear: null,
-    paperLabel: "Concept Demo",
-    questionType: "MATCH_FOLLOWING",
-    difficulty: "EASY",
-    promptMarkdown:
-      "Match each stage of aerobic cellular respiration in **List I** with its primary cellular location in **List II**.",
-    options: {
-      kind: "MATCH_FOLLOWING",
-      columnALabel: "List I (Process)",
-      columnBLabel: "List II (Location)",
-      columnA: [
-        { id: "A", label: "A", contentMarkdown: "Glycolysis" },
-        { id: "B", label: "B", contentMarkdown: "Krebs (TCA) cycle" },
-        { id: "C", label: "C", contentMarkdown: "Electron Transport Chain" },
-      ],
-      columnB: [
-        { id: "P", label: "P", contentMarkdown: "Inner mitochondrial membrane" },
-        { id: "Q", label: "Q", contentMarkdown: "Cytoplasm" },
-        { id: "R", label: "R", contentMarkdown: "Mitochondrial matrix" },
-      ],
-      allowManyToOne: false,
-    },
-    answerKey: {
-      kind: "MATCH_FOLLOWING",
-      pairs: { A: ["Q"], B: ["R"], C: ["P"] },
-    },
-    scoringConfig: {
-      correctMarks: 4,
-      incorrectMarks: -1,
-      unattemptedMarks: 0,
-      partialCreditMode: "none",
-    },
-    youtubeVideoId: null,
-    youtubeStartSec: null,
-    videoTitle: null,
-    isAuthenticPyq: false,
-    sourceName: DEMO_SOURCE,
-    sourceReference: "Internal sandbox fixture",
-    licenseStatus: "ORIGINAL",
-    attributionNote: "Original conceptual Biology matching problem.",
-    status: "PUBLISHED",
-    hints: [
-      {
-        level: 1,
-        title: "Separate cytosolic vs. mitochondrial steps",
-        contentMarkdown:
-          "Only the initial breakdown of glucose into pyruvate happens outside the mitochondrion.",
-        hintKind: "CONCEPT",
-      },
-    ],
-    solutionSteps: [
-      {
-        stepOrder: 1,
-        title: "Map each stage inside the eukaryotic cell",
-        narrationMarkdown:
-          "Glycolysis runs in the cytoplasm (A–Q), the TCA cycle operates in the mitochondrial matrix (B–R), and the Electron Transport Chain complexes sit on the inner mitochondrial membrane (C–P).",
-        visualPayload: { type: "equation_only" },
-        isFinalAnswer: true,
-        durationMs: 2600,
-        sourceKind: "VERIFIED_AUTHOR",
-      },
-    ],
-  },
-  {
-    id: "sandbox-ioqc-01",
-    publicCode: "DEMO-IOQC-CHEM-01",
+    id: "chem-curated-02",
+    publicCode: "VC-CUR-TH-01",
     title: "Entropy Change in Isothermal Ideal Gas Mixing",
     examSlug: "ioqc",
     examShortName: "IOQC",
-    subjectSlug: "chemistry",
-    subjectName: "Chemistry",
-    chapterSlug: "thermodynamics-chem",
+    subjectSlug: "physical-chemistry",
+    subjectName: "Physical Chemistry",
+    chapterSlug: "chemical-thermodynamics",
     chapterName: "Chemical Thermodynamics",
-    topics: [{ slug: "entropy-spontaneity", name: "Entropy & Spontaneity" }],
+    topics: [{ slug: "entropy-mixing", name: "Entropy of Mixing" }],
     examYear: null,
-    paperLabel: "Concept Demo",
+    paperLabel: "Curated Olympiad",
     questionType: "SUBJECTIVE",
     difficulty: "OLYMPIAD",
     promptMarkdown:
@@ -690,51 +305,34 @@ export const SANDBOX_QUESTIONS: ServerQuestionRecord[] = [
     answerKey: {
       kind: "SUBJECTIVE",
       checkpoints: [
-        {
-          id: "c1",
-          description: "Treat each gas as expanding independently from V to 2V at constant T.",
-          marks: 3,
-        },
-        {
-          id: "c2",
-          description: "Derive ΔS_mix = 2nR ln 2 cleanly using mole fractions x_A = x_B = 1/2.",
-          marks: 3,
-        },
-        {
-          id: "c3",
-          description: "Explain why identical gases undergo no macroscopic change (Gibbs paradox / indistinguishability).",
-          marks: 2,
-        },
+        { id: "c1", description: "Treat each gas as expanding independently from V to 2V at constant T.", marks: 3 },
+        { id: "c2", description: "Derive ΔS_mix = 2nR ln 2 using mole fractions x_A = x_B = 1/2.", marks: 3 },
+        { id: "c3", description: "Explain indistinguishability (Gibbs paradox) for identical gases.", marks: 2 },
       ],
     },
-    scoringConfig: {
-      correctMarks: 8,
-      incorrectMarks: 0,
-      unattemptedMarks: 0,
-      partialCreditMode: "none",
-    },
+    scoringConfig: { correctMarks: 8, incorrectMarks: 0, unattemptedMarks: 0, partialCreditMode: "none" },
     youtubeVideoId: null,
     youtubeStartSec: null,
     videoTitle: null,
     isAuthenticPyq: false,
-    sourceName: DEMO_SOURCE,
-    sourceReference: "Internal sandbox fixture",
+    sourceName: CURATED_SOURCE,
+    sourceReference: "Curated Chemistry Seed #02",
     licenseStatus: "ORIGINAL",
-    attributionNote: "Original Olympiad-style subjective demonstration.",
+    attributionNote: "Original Olympiad-style subjective Chemistry problem.",
     status: "PUBLISHED",
     hints: [
       {
         level: 1,
         title: "Non-interacting ideal gases",
         contentMarkdown:
-          "Since ideal gases do not interact, each gas behaves as if expanding freely into volume $2V$ at constant $T$.",
+          "Since ideal gases do not interact, each gas behaves as if expanding into total volume $2V$ at constant $T$.",
         hintKind: "PRINCIPLE",
       },
       {
         level: 2,
-        title: "Remember entropy is a state function",
+        title: "Entropy is a state function",
         contentMarkdown:
-          "Compute $\\Delta S$ for one gas using a reversible isothermal expansion from $V$ to $2V$, then sum for gases $A$ and $B$.",
+          "Compute $\\Delta S_i = nR\\ln(V_f/V_i)$ for each gas, then sum for $A$ and $B$.",
         hintKind: "APPROACH",
       },
     ],
@@ -743,9 +341,8 @@ export const SANDBOX_QUESTIONS: ServerQuestionRecord[] = [
         stepOrder: 1,
         title: "Independent isothermal expansion of each gas",
         narrationMarkdown:
-          "For each gas ($n$ moles), expanding isothermally from $V$ to $2V$ yields $\\Delta S_i = nR\\ln(2V/V) = nR\\ln 2$.",
-        equationLatex:
-          "\\Delta S_{\\text{mix}} = \\Delta S_A + \\Delta S_B = 2nR\\ln 2 = -n_{\\text{tot}}R(x_A\\ln x_A + x_B\\ln x_B)",
+          "Each gas expands from $V$ to $2V$ at constant $T$, giving $\\Delta S_A = \\Delta S_B = nR\\ln 2$.",
+        equationLatex: "\\Delta S_{\\text{mix}} = 2nR\\ln 2 = -n_{\\text{tot}}R(x_A\\ln x_A + x_B\\ln x_B)",
         visualPayload: { type: "equation_only" },
         isFinalAnswer: false,
         durationMs: 2600,
@@ -753,12 +350,214 @@ export const SANDBOX_QUESTIONS: ServerQuestionRecord[] = [
       },
       {
         stepOrder: 2,
-        title: "Resolve the identical-gas case",
+        title: "Identical gas case (Gibbs paradox)",
         narrationMarkdown:
-          "If both chambers contain identical gas molecules at identical $T$ and $P$, removing the partition produces no distinguishable macroscopic or quantum state change — therefore $\\Delta S_{\\text{mix}} = 0$.",
+          "When both chambers hold identical molecules at identical $T$ and $P$, removing the barrier causes no distinguishable macroscopic or quantum state change, so $\\Delta S_{\\text{mix}} = 0$.",
         visualPayload: { type: "equation_only" },
         isFinalAnswer: true,
         durationMs: 2600,
+        sourceKind: "VERIFIED_AUTHOR",
+      },
+    ],
+  },
+  {
+    id: "chem-curated-03",
+    publicCode: "VC-CUR-ORG-01",
+    title: "SN1 vs SN2 Reactivity & Stereochemistry",
+    examSlug: "jee-advanced",
+    examShortName: "JEE Adv",
+    subjectSlug: "organic-chemistry",
+    subjectName: "Organic Chemistry",
+    chapterSlug: "reaction-mechanisms",
+    chapterName: "Reaction Mechanisms & Stereochemistry",
+    topics: [{ slug: "sn1-sn2", name: "SN1 vs SN2 Substitution" }],
+    examYear: null,
+    paperLabel: "Curated Multi-Select",
+    questionType: "MCQ_MULTI",
+    difficulty: "HARD",
+    promptMarkdown:
+      "Which of the following statements regarding nucleophilic substitution reactions ($\\text{S}_\\text{N}1$ and $\\text{S}_\\text{N}2$) of alkyl halides are **correct**?",
+    options: {
+      kind: "MCQ_MULTI",
+      choices: [
+        { id: "A", label: "A", contentMarkdown: "Polar aprotic solvents (e.g. DMSO, acetone) accelerate $\\text{S}_\\text{N}2$ reactions by leaving the nucleophile poorly solvated." },
+        { id: "B", label: "B", contentMarkdown: "Complete inversion of configuration (Walden inversion) is the hallmark of an $\\text{S}_\\text{N}2$ mechanism at a chiral center." },
+        { id: "C", label: "C", contentMarkdown: "Carbocation rearrangement can occur during an $\\text{S}_\\text{N}2$ reaction." },
+        { id: "D", label: "D", contentMarkdown: "$\text{S}_\\text{N}1$ rate depends solely on the concentration of the alkyl halide: $\\text{Rate} = k[\\text{R-X}]$." },
+      ],
+    },
+    answerKey: { kind: "MCQ_MULTI", correctOptionIds: ["A", "B", "D"] },
+    scoringConfig: {
+      correctMarks: 4,
+      incorrectMarks: -2,
+      unattemptedMarks: 0,
+      partialCreditMode: "jee_adv_multi",
+    },
+    youtubeVideoId: null,
+    youtubeStartSec: null,
+    videoTitle: null,
+    isAuthenticPyq: false,
+    sourceName: CURATED_SOURCE,
+    sourceReference: "Curated Chemistry Seed #03",
+    licenseStatus: "ORIGINAL",
+    attributionNote: "Original multi-select Organic Chemistry concept check.",
+    status: "PUBLISHED",
+    hints: [
+      {
+        level: 1,
+        title: "Compare intermediates",
+        contentMarkdown:
+          "Ask which mechanism is concerted (single transition state) and which forms a planar carbocation intermediate.",
+        hintKind: "CONCEPT",
+      },
+      {
+        level: 2,
+        title: "Check solvent solvation",
+        contentMarkdown:
+          "Polar aprotic solvents solvate cations strongly without hydrogen-bonding to anionic nucleophiles.",
+        hintKind: "PRINCIPLE",
+      },
+    ],
+    solutionSteps: [
+      {
+        stepOrder: 1,
+        title: "Evaluate each mechanistic claim",
+        narrationMarkdown:
+          "$\text{S}_\\text{N}2$ is a single-step backside attack giving inversion (B), favored by polar aprotic solvents (A), with NO carbocation intermediate (so C is false). $\\text{S}_\\text{N}1$ is unimolecular in the rate-determining ionization step (D).",
+        equationLatex: "\\text{Rate}_{\\text{S}_\\text{N}1} = k[\\text{R-X}],\\qquad \\text{Rate}_{\\text{S}_\\text{N}2} = k[\\text{R-X}][\\text{Nu}^-]",
+        visualPayload: { type: "equation_only" },
+        isFinalAnswer: true,
+        durationMs: 2800,
+        sourceKind: "VERIFIED_AUTHOR",
+      },
+    ],
+  },
+  {
+    id: "chem-curated-04",
+    publicCode: "VC-CUR-INORG-01",
+    title: "Molecular Orbital Theory & Magnetic Behavior",
+    examSlug: "neet-ug",
+    examShortName: "NEET UG",
+    subjectSlug: "inorganic-chemistry",
+    subjectName: "Inorganic Chemistry",
+    chapterSlug: "chemical-bonding",
+    chapterName: "Chemical Bonding & MOT",
+    topics: [{ slug: "bond-order-mot", name: "Molecular Orbital Theory & Bond Order" }],
+    examYear: null,
+    paperLabel: "Curated Match",
+    questionType: "MATCH_FOLLOWING",
+    difficulty: "MEDIUM",
+    promptMarkdown:
+      "Match each diatomic species in **List I** with its correct bond order and magnetic nature from **List II** (per Molecular Orbital Theory).",
+    options: {
+      kind: "MATCH_FOLLOWING",
+      columnALabel: "List I (Species)",
+      columnBLabel: "List II (Bond Order & Magnetism)",
+      columnA: [
+        { id: "A", label: "A", contentMarkdown: "O₂" },
+        { id: "B", label: "B", contentMarkdown: "N₂" },
+        { id: "C", label: "C", contentMarkdown: "O₂⁺" },
+      ],
+      columnB: [
+        { id: "P", label: "P", contentMarkdown: "BO = 3.0, Diamagnetic" },
+        { id: "Q", label: "Q", contentMarkdown: "BO = 2.0, Paramagnetic (2 unpaired e⁻)" },
+        { id: "R", label: "R", contentMarkdown: "BO = 2.5, Paramagnetic (1 unpaired e⁻)" },
+      ],
+      allowManyToOne: false,
+    },
+    answerKey: {
+      kind: "MATCH_FOLLOWING",
+      pairs: { A: ["Q"], B: ["P"], C: ["R"] },
+    },
+    scoringConfig: { correctMarks: 4, incorrectMarks: -1, unattemptedMarks: 0, partialCreditMode: "none" },
+    youtubeVideoId: null,
+    youtubeStartSec: null,
+    videoTitle: null,
+    isAuthenticPyq: false,
+    sourceName: CURATED_SOURCE,
+    sourceReference: "Curated Chemistry Seed #04",
+    licenseStatus: "ORIGINAL",
+    attributionNote: "Original Inorganic Chemistry MOT matching check.",
+    status: "PUBLISHED",
+    hints: [
+      {
+        level: 1,
+        title: "Count total electrons",
+        contentMarkdown:
+          "Use $\\text{BO} = \\frac{N_b - N_a}{2}$ for 14-electron ($\\ce{N2}$), 15-electron ($\\ce{O2+}$), and 16-electron ($\\ce{O2}$) systems.",
+        hintKind: "PRINCIPLE",
+      },
+    ],
+    solutionSteps: [
+      {
+        stepOrder: 1,
+        title: "Assign bond orders and unpaired electrons",
+        narrationMarkdown:
+          "$\\ce{N2}$ (14 e⁻) has all paired electrons with BO = 3.0 (B–P). $\\ce{O2}$ (16 e⁻) has two unpaired electrons in degenerate $\\pi^*2p$ orbitals with BO = 2.0 (A–Q). Removing one antibonding electron yields $\\ce{O2+}$ with BO = 2.5 and 1 unpaired electron (C–R).",
+        equationLatex: "\\text{BO} = \\frac{N_b - N_a}{2}",
+        visualPayload: { type: "equation_only" },
+        isFinalAnswer: true,
+        durationMs: 2600,
+        sourceKind: "VERIFIED_AUTHOR",
+      },
+    ],
+  },
+  {
+    id: "chem-curated-05",
+    publicCode: "VC-CUR-ORG-02",
+    title: "Aromaticity & Hückel's (4n + 2)π Rule",
+    examSlug: "jee-main",
+    examShortName: "JEE Main",
+    subjectSlug: "organic-chemistry",
+    subjectName: "Organic Chemistry",
+    chapterSlug: "goc-isomerism",
+    chapterName: "General Organic Chemistry & Isomerism",
+    topics: [{ slug: "aromaticity-huckel", name: "Aromaticity & Hückel's Rule" }],
+    examYear: null,
+    paperLabel: "Curated Concept",
+    questionType: "MCQ_SINGLE",
+    difficulty: "EASY",
+    promptMarkdown:
+      "Which of the following planar, cyclic, fully conjugated ions is **aromatic** according to Hückel's rule?",
+    options: {
+      kind: "MCQ_SINGLE",
+      choices: [
+        { id: "A", label: "A", contentMarkdown: "Cyclopropenyl anion ($\\ce{C3H3-}$)" },
+        { id: "B", label: "B", contentMarkdown: "Cyclopentadienyl anion ($\\ce{C5H5-}$)" },
+        { id: "C", label: "C", contentMarkdown: "Cyclopentadienyl cation ($\\ce{C5H5+}$)" },
+        { id: "D", label: "D", contentMarkdown: "Cyclobutadiene ($\\ce{C4H4}$)" },
+      ],
+    },
+    answerKey: { kind: "MCQ_SINGLE", correctOptionId: "B" },
+    scoringConfig: { correctMarks: 4, incorrectMarks: -1, unattemptedMarks: 0, partialCreditMode: "none" },
+    youtubeVideoId: null,
+    youtubeStartSec: null,
+    videoTitle: null,
+    isAuthenticPyq: false,
+    sourceName: CURATED_SOURCE,
+    sourceReference: "Curated Chemistry Seed #05",
+    licenseStatus: "ORIGINAL",
+    attributionNote: "Original Organic Chemistry aromaticity check.",
+    status: "PUBLISHED",
+    hints: [
+      {
+        level: 1,
+        title: "Count π electrons",
+        contentMarkdown:
+          "Hückel aromaticity requires $4n + 2$ delocalized $\\pi$ electrons (2, 6, 10, ...).",
+        hintKind: "CONCEPT",
+      },
+    ],
+    solutionSteps: [
+      {
+        stepOrder: 1,
+        title: "Apply Hückel's count",
+        narrationMarkdown:
+          "Cyclopentadienyl anion ($\\ce{C5H5-}$) has 2 double bonds (4π) + 1 lone pair (2π) = 6π electrons ($n = 1$), making it planar, cyclic, fully conjugated, and aromatic.",
+        equationLatex: "4n + 2 = 6 \\implies n = 1\\;(\\text{aromatic})",
+        visualPayload: { type: "equation_only" },
+        isFinalAnswer: true,
+        durationMs: 2400,
         sourceKind: "VERIFIED_AUTHOR",
       },
     ],

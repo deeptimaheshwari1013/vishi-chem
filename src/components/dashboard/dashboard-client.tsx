@@ -102,10 +102,10 @@ export function DashboardClient({ variant }: { variant: "overview" | "analytics"
 
       // Guest / local browser progress fallback (clearly labelled!)
       const localAttempts = JSON.parse(
-        window.localStorage.getItem("vishwatan-local-attempts") ?? "[]",
+        window.localStorage.getItem("vishwanath-chemistry-local-attempts") ?? "[]",
       ) as AttemptSummary[];
       const localBookmarks = JSON.parse(
-        window.localStorage.getItem("vishwatan-local-bookmarks") ?? "[]",
+        window.localStorage.getItem("vishwanath-chemistry-local-bookmarks") ?? "[]",
       ) as BookmarkSummary[];
 
       const totalAttempted = localAttempts.length;

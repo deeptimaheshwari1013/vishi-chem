@@ -90,7 +90,7 @@ async function main() {
     update: {},
     create: {
       id: "default",
-      platformName: "Vichara",
+      platformName: "VISHWANATH-CHEMISTRY",
       socialLinksJson: [],
     },
   });

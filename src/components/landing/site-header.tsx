@@ -32,7 +32,7 @@ export function SiteHeader() {
           >
             {SITE_CONFIG.monogram}
           </span>
-          <span className="font-serif text-xl font-medium tracking-tight text-ink">
+          <span className="whitespace-nowrap font-serif text-base font-semibold tracking-tight text-ink sm:text-lg">
             {SITE_CONFIG.name}
           </span>
         </Link>

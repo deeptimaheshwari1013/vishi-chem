@@ -1,4 +1,4 @@
-// Prisma Schema — Vichara Competitive Exam Learning Platform
+// Prisma Schema — VISHWANATH-CHEMISTRY Competitive Exam Learning Platform
 // Target DB: PostgreSQL
 // Designed for:
 //   - Strict PYQ authenticity & attribution tracking
@@ -530,7 +530,7 @@ model AiUsageDaily {
 
 model SiteProfile {
   id                String   @id @default("default")
-  platformName      String   @default("Vichara") @map("platform_name")
+  platformName      String   @default("VISHWANATH-CHEMISTRY") @map("platform_name")
   creatorName       String?  @map("creator_name")
   creatorTagline    String?  @map("creator_tagline")
   creatorBio        String?  @map("creator_bio")

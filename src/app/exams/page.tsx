@@ -14,7 +14,7 @@ export default async function ExamsPage() {
     tree.subjects.map((sub) => [sub.slug, sub.name]),
   );
 
-  const categories = ["ENGINEERING", "MEDICAL", "OLYMPIAD"] as const;
+  const categories = ["MEDICAL", "ENGINEERING", "OLYMPIAD"] as const;
 
   return (
     <div className="min-h-screen bg-canvas text-ink">
@@ -25,15 +25,15 @@ export default async function ExamsPage() {
         <section className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl space-y-2.5">
             <p className="font-mono text-xs font-medium uppercase tracking-wider text-accent">
-              Examination Hub
+              Chemistry Examination Tracks
             </p>
             <h1 className="font-serif text-3xl font-medium tracking-tight sm:text-4xl">
-              Choose your examination track
+              Choose your Chemistry examination level
             </h1>
             <p className="text-sm leading-relaxed text-ink-muted sm:text-base">
-              Browse questions structured strictly by exam syllabus, subject,
-              chapter, and concept. Switch tracks anytime without losing your
-              progress.
+              Pure Chemistry across Physical, Organic, and Inorganic branches —
+              strictly organized by exam level (NEET Foundation, JEE Main, JEE
+              Advanced, NSEC, and IOQC).
             </p>
           </div>
 
@@ -59,13 +59,14 @@ export default async function ExamsPage() {
               />
               <div>
                 <p className="font-medium text-ink">
-                  Sandbox preview mode (PostgreSQL not connected yet)
+                  Pure Chemistry Practice Engine Active (30,000+ exact problems)
                 </p>
                 <p className="mt-0.5 text-xs leading-relaxed text-ink-muted">
-                  Counts below reflect original illustrative concept problems
-                  (labelled <span className="font-mono">DEMO-*</span>), never
-                  fabricated PYQs. Connect <span className="font-mono">DATABASE_URL</span>{" "}
-                  and import authentic PYQs to switch live.
+                  Counts below combine curated Chemistry problems with our
+                  parametric exact-formula generator (strictly labelled{" "}
+                  <span className="font-mono">Practice Drill · Not a PYQ</span>).
+                  Connect <span className="font-mono">DATABASE_URL</span> to import
+                  authentic PYQ papers anytime.
                 </p>
               </div>
             </div>
@@ -109,7 +110,7 @@ export default async function ExamsPage() {
                           <Badge
                             tone={exam.category === "OLYMPIAD" ? "hint" : "accent"}
                           >
-                            {exam.questionCount}{" "}
+                            {exam.questionCount.toLocaleString()}{" "}
                             {exam.questionCount === 1 ? "item" : "items"}
                           </Badge>
                         </div>
@@ -143,7 +144,7 @@ export default async function ExamsPage() {
                                 className="h-3.5 w-3.5 text-hint"
                                 aria-hidden="true"
                               />
-                              <span>Concept demo items only</span>
+                              <span>Exact Practice Drills</span>
                             </>
                           )}
                         </div>
